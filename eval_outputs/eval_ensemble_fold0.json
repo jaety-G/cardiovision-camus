@@ -1,0 +1,850 @@
+{
+  "Model 1 Only (Standard 250ep)": {
+    "weights": {
+      "model1_standard": 1.0,
+      "model2_nomirror": 0.0
+    },
+    "postprocess": true,
+    "num_cases": 400,
+    "overall": {
+      "lv_dice": {
+        "count": 400,
+        "mean": 0.9443831059202629,
+        "std": 0.030644751628582434,
+        "median": 0.9516623677928655,
+        "min": 0.7521309239686328,
+        "max": 0.9861684470357918
+      },
+      "myo_dice": {
+        "count": 400,
+        "mean": 0.8889897176868921,
+        "std": 0.04057338215511409,
+        "median": 0.8993661763928593,
+        "min": 0.6335285359801489,
+        "max": 0.9614176047094387
+      },
+      "la_dice": {
+        "count": 400,
+        "mean": 0.9080623857977673,
+        "std": 0.07370052819758215,
+        "median": 0.9282876363805233,
+        "min": 0.45269043642437007,
+        "max": 0.9810194632786957
+      }
+    },
+    "by_view": {
+      "4CH": {
+        "count": 200,
+        "mean": 0.9467386246148217,
+        "std": 0.031874377901958864,
+        "median": 0.9550328262574092,
+        "min": 0.7610547044832613,
+        "max": 0.9827129008418948
+      },
+      "2CH": {
+        "count": 200,
+        "mean": 0.9420275872257039,
+        "std": 0.029174110123143353,
+        "median": 0.9470195448475287,
+        "min": 0.7521309239686328,
+        "max": 0.9861684470357918
+      }
+    },
+    "by_phase": {
+      "ED": {
+        "count": 200,
+        "mean": 0.9528296699686297,
+        "std": 0.021735959874187742,
+        "median": 0.9589705288751489,
+        "min": 0.8288759752143063,
+        "max": 0.9827129008418948
+      },
+      "ES": {
+        "count": 200,
+        "mean": 0.935936541871896,
+        "std": 0.035539566185540106,
+        "median": 0.9450505597065331,
+        "min": 0.7521309239686328,
+        "max": 0.9861684470357918
+      }
+    },
+    "by_view_phase": {
+      "4CH_ED": {
+        "count": 100,
+        "mean": 0.9557514717882445,
+        "std": 0.022643839199947464,
+        "median": 0.961769341998578,
+        "min": 0.8288759752143063,
+        "max": 0.9827129008418948
+      },
+      "4CH_ES": {
+        "count": 100,
+        "mean": 0.9377257774413992,
+        "std": 0.03683402844134407,
+        "median": 0.9474621477080063,
+        "min": 0.7610547044832613,
+        "max": 0.982182565372815
+      },
+      "2CH_ED": {
+        "count": 100,
+        "mean": 0.949907868149015,
+        "std": 0.020373674137114155,
+        "median": 0.9524907116664321,
+        "min": 0.8867010900745841,
+        "max": 0.9809989759927181
+      },
+      "2CH_ES": {
+        "count": 100,
+        "mean": 0.9341473063023932,
+        "std": 0.03410239214847953,
+        "median": 0.9372202243241242,
+        "min": 0.7521309239686328,
+        "max": 0.9861684470357918
+      }
+    },
+    "ef_evaluation": {
+      "4CH": {
+        "n_patients": 100,
+        "ef_mae_percent": 5.095155128422373,
+        "ef_bias_percent": 1.3697545530988537,
+        "ef_pearson_r": 0.8800108602513906,
+        "esc2021_grade_acc": 0.8
+      },
+      "2CH": {
+        "n_patients": 100,
+        "ef_mae_percent": 4.7831201930471705,
+        "ef_bias_percent": -0.7929963170423643,
+        "ef_pearson_r": 0.883402937485815,
+        "esc2021_grade_acc": 0.85
+      }
+    },
+    "worst_cases": [
+      {
+        "case_id": "CAMUS_patient0360_2CH_ES",
+        "patient_id": "patient0360",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.7521309239686328,
+        "myo_dice": 0.8954434499593165,
+        "la_dice": 0.9232320177428298
+      },
+      {
+        "case_id": "CAMUS_patient0096_4CH_ES",
+        "patient_id": "patient0096",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.7610547044832613,
+        "myo_dice": 0.7360439169842617,
+        "la_dice": 0.9399802566633761
+      },
+      {
+        "case_id": "CAMUS_patient0291_4CH_ES",
+        "patient_id": "patient0291",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.8198828275456628,
+        "myo_dice": 0.6335285359801489,
+        "la_dice": 0.9042648635637541
+      },
+      {
+        "case_id": "CAMUS_patient0096_4CH_ED",
+        "patient_id": "patient0096",
+        "view": "4CH",
+        "phase": "ED",
+        "lv_dice": 0.8288759752143063,
+        "myo_dice": 0.7817827483891356,
+        "la_dice": 0.9042383842403741
+      },
+      {
+        "case_id": "CAMUS_patient0181_2CH_ES",
+        "patient_id": "patient0181",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.843978654343401,
+        "myo_dice": 0.7541179994010183,
+        "la_dice": 0.9037246082840933
+      },
+      {
+        "case_id": "CAMUS_patient0175_4CH_ES",
+        "patient_id": "patient0175",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.8470448910106954,
+        "myo_dice": 0.8217367690543721,
+        "la_dice": 0.9307515276565352
+      },
+      {
+        "case_id": "CAMUS_patient0073_4CH_ES",
+        "patient_id": "patient0073",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.8628946434905995,
+        "myo_dice": 0.7744253180797604,
+        "la_dice": 0.9091688654353562
+      },
+      {
+        "case_id": "CAMUS_patient0096_2CH_ES",
+        "patient_id": "patient0096",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.863992713314466,
+        "myo_dice": 0.8562668477478034,
+        "la_dice": 0.95150376790604
+      },
+      {
+        "case_id": "CAMUS_patient0402_2CH_ES",
+        "patient_id": "patient0402",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.8685980016338842,
+        "myo_dice": 0.792265068415696,
+        "la_dice": 0.600940516459038
+      },
+      {
+        "case_id": "CAMUS_patient0022_4CH_ES",
+        "patient_id": "patient0022",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.8708635811940367,
+        "myo_dice": 0.8208083689966714,
+        "la_dice": 0.9231561186261332
+      }
+    ]
+  },
+  "Model 2 Only (NoMirroring 250ep)": {
+    "weights": {
+      "model1_standard": 0.0,
+      "model2_nomirror": 1.0
+    },
+    "postprocess": true,
+    "num_cases": 400,
+    "overall": {
+      "lv_dice": {
+        "count": 400,
+        "mean": 0.9353833488151433,
+        "std": 0.07548362671955104,
+        "median": 0.9488486597273288,
+        "min": 0.0,
+        "max": 0.9847642712352056
+      },
+      "myo_dice": {
+        "count": 400,
+        "mean": 0.8755245496065229,
+        "std": 0.07848664405850628,
+        "median": 0.8905353288725,
+        "min": 0.0,
+        "max": 0.956053577749213
+      },
+      "la_dice": {
+        "count": 400,
+        "mean": 0.8968564262933111,
+        "std": 0.10226692537740906,
+        "median": 0.9249037462242943,
+        "min": 0.0,
+        "max": 0.9879358052019922
+      }
+    },
+    "by_view": {
+      "4CH": {
+        "count": 200,
+        "mean": 0.94408240504822,
+        "std": 0.0348030654045938,
+        "median": 0.9547816987497153,
+        "min": 0.7722641796340413,
+        "max": 0.9847642712352056
+      },
+      "2CH": {
+        "count": 200,
+        "mean": 0.9266842925820665,
+        "std": 0.10016464089300246,
+        "median": 0.9448000602371357,
+        "min": 0.0,
+        "max": 0.9819538434842964
+      }
+    },
+    "by_phase": {
+      "ED": {
+        "count": 200,
+        "mean": 0.9446264268291048,
+        "std": 0.07207155198226765,
+        "median": 0.9548980809258991,
+        "min": 0.0,
+        "max": 0.9847642712352056
+      },
+      "ES": {
+        "count": 200,
+        "mean": 0.9261402708011818,
+        "std": 0.07765550990107507,
+        "median": 0.939817506318204,
+        "min": 0.0,
+        "max": 0.980445808862787
+      }
+    },
+    "by_view_phase": {
+      "4CH_ED": {
+        "count": 100,
+        "mean": 0.9540410002919338,
+        "std": 0.024609919380661427,
+        "median": 0.9599665401179159,
+        "min": 0.8088242503472506,
+        "max": 0.9847642712352056
+      },
+      "4CH_ES": {
+        "count": 100,
+        "mean": 0.9341238098045062,
+        "std": 0.040230726475344335,
+        "median": 0.9427509558603151,
+        "min": 0.7722641796340413,
+        "max": 0.980445808862787
+      },
+      "2CH_ED": {
+        "count": 100,
+        "mean": 0.935211853366276,
+        "std": 0.09800867661267933,
+        "median": 0.9492573939435889,
+        "min": 0.0,
+        "max": 0.9819538434842964
+      },
+      "2CH_ES": {
+        "count": 100,
+        "mean": 0.9181567317978573,
+        "std": 0.10156166251702836,
+        "median": 0.9353729378971443,
+        "min": 0.0,
+        "max": 0.9793468484051754
+      }
+    },
+    "ef_evaluation": {
+      "4CH": {
+        "n_patients": 100,
+        "ef_mae_percent": 5.038549140852538,
+        "ef_bias_percent": 1.1969998099501762,
+        "ef_pearson_r": 0.8786939576177006,
+        "esc2021_grade_acc": 0.77
+      },
+      "2CH": {
+        "n_patients": 100,
+        "ef_mae_percent": 5.575977458850487,
+        "ef_bias_percent": -0.35814231015255843,
+        "ef_pearson_r": 0.8092305195313694,
+        "esc2021_grade_acc": 0.84
+      }
+    },
+    "worst_cases": [
+      {
+        "case_id": "CAMUS_patient0039_2CH_ED",
+        "patient_id": "patient0039",
+        "view": "2CH",
+        "phase": "ED",
+        "lv_dice": 0.0,
+        "myo_dice": 0.0,
+        "la_dice": 0.0
+      },
+      {
+        "case_id": "CAMUS_patient0039_2CH_ES",
+        "patient_id": "patient0039",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.0,
+        "myo_dice": 0.0,
+        "la_dice": 0.0
+      },
+      {
+        "case_id": "CAMUS_patient0360_2CH_ES",
+        "patient_id": "patient0360",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.689251919300125,
+        "myo_dice": 0.8499043081411689,
+        "la_dice": 0.9508006385757825
+      },
+      {
+        "case_id": "CAMUS_patient0096_4CH_ES",
+        "patient_id": "patient0096",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.7722641796340413,
+        "myo_dice": 0.7318040215236477,
+        "la_dice": 0.9440181304918294
+      },
+      {
+        "case_id": "CAMUS_patient0170_2CH_ED",
+        "patient_id": "patient0170",
+        "view": "2CH",
+        "phase": "ED",
+        "lv_dice": 0.7827685269650224,
+        "myo_dice": 0.5664133351321371,
+        "la_dice": 0.9208171534695255
+      },
+      {
+        "case_id": "CAMUS_patient0096_4CH_ED",
+        "patient_id": "patient0096",
+        "view": "4CH",
+        "phase": "ED",
+        "lv_dice": 0.8088242503472506,
+        "myo_dice": 0.7219741653345093,
+        "la_dice": 0.891892567145534
+      },
+      {
+        "case_id": "CAMUS_patient0291_4CH_ES",
+        "patient_id": "patient0291",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.8099052277590951,
+        "myo_dice": 0.6506034055215738,
+        "la_dice": 0.8367377752852613
+      },
+      {
+        "case_id": "CAMUS_patient0175_4CH_ES",
+        "patient_id": "patient0175",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.8268122764074562,
+        "myo_dice": 0.8222368578613339,
+        "la_dice": 0.920420986490732
+      },
+      {
+        "case_id": "CAMUS_patient0231_4CH_ES",
+        "patient_id": "patient0231",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.828255980372112,
+        "myo_dice": 0.8349781108555316,
+        "la_dice": 0.9200712456862964
+      },
+      {
+        "case_id": "CAMUS_patient0160_2CH_ES",
+        "patient_id": "patient0160",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.8285924989464812,
+        "myo_dice": 0.7887883881640385,
+        "la_dice": 0.8776038121170865
+      }
+    ]
+  },
+  "Ensemble 50:50 (M1 + M2)": {
+    "weights": {
+      "model1_standard": 0.5,
+      "model2_nomirror": 0.5
+    },
+    "postprocess": true,
+    "num_cases": 400,
+    "overall": {
+      "lv_dice": {
+        "count": 400,
+        "mean": 0.9437536137530097,
+        "std": 0.03277305206176773,
+        "median": 0.9515302394787528,
+        "min": 0.7124665497831503,
+        "max": 0.9834957111692346
+      },
+      "myo_dice": {
+        "count": 400,
+        "mean": 0.8874468770574976,
+        "std": 0.0418456711407076,
+        "median": 0.8951752813042343,
+        "min": 0.6439947992849017,
+        "max": 0.9531209531209531
+      },
+      "la_dice": {
+        "count": 400,
+        "mean": 0.9071358905621875,
+        "std": 0.07635271730473485,
+        "median": 0.927945592431456,
+        "min": 0.45630787037037035,
+        "max": 0.9860112086845241
+      }
+    },
+    "by_view": {
+      "4CH": {
+        "count": 200,
+        "mean": 0.9469124474134941,
+        "std": 0.03259836374767213,
+        "median": 0.9567503316707764,
+        "min": 0.7689883871623511,
+        "max": 0.983445497863143
+      },
+      "2CH": {
+        "count": 200,
+        "mean": 0.9405947800925253,
+        "std": 0.03264255050807019,
+        "median": 0.9477522584045828,
+        "min": 0.7124665497831503,
+        "max": 0.9834957111692346
+      }
+    },
+    "by_phase": {
+      "ED": {
+        "count": 200,
+        "mean": 0.952235606831702,
+        "std": 0.023271382885163044,
+        "median": 0.9576025454283399,
+        "min": 0.8176259751212313,
+        "max": 0.983445497863143
+      },
+      "ES": {
+        "count": 200,
+        "mean": 0.9352716206743173,
+        "std": 0.03824526386789412,
+        "median": 0.9438274358130248,
+        "min": 0.7124665497831503,
+        "max": 0.9834957111692346
+      }
+    },
+    "by_view_phase": {
+      "4CH_ED": {
+        "count": 100,
+        "mean": 0.9558501352689944,
+        "std": 0.023238062692812218,
+        "median": 0.9616319465519361,
+        "min": 0.8176259751212313,
+        "max": 0.983445497863143
+      },
+      "4CH_ES": {
+        "count": 100,
+        "mean": 0.9379747595579936,
+        "std": 0.03775625182577448,
+        "median": 0.9475022644521338,
+        "min": 0.7689883871623511,
+        "max": 0.982050939233906
+      },
+      "2CH_ED": {
+        "count": 100,
+        "mean": 0.9486210783944096,
+        "std": 0.022737135558655062,
+        "median": 0.9509876210593335,
+        "min": 0.8478872413995194,
+        "max": 0.9808117567167558
+      },
+      "2CH_ES": {
+        "count": 100,
+        "mean": 0.9325684817906412,
+        "std": 0.038538966580196614,
+        "median": 0.940495858102572,
+        "min": 0.7124665497831503,
+        "max": 0.9834957111692346
+      }
+    },
+    "ef_evaluation": {
+      "4CH": {
+        "n_patients": 100,
+        "ef_mae_percent": 4.744755103996228,
+        "ef_bias_percent": 1.4177653224511098,
+        "ef_pearson_r": 0.8970014331893836,
+        "esc2021_grade_acc": 0.8
+      },
+      "2CH": {
+        "n_patients": 100,
+        "ef_mae_percent": 4.687663761113178,
+        "ef_bias_percent": -0.402357229474879,
+        "ef_pearson_r": 0.8710663306605286,
+        "esc2021_grade_acc": 0.86
+      }
+    },
+    "worst_cases": [
+      {
+        "case_id": "CAMUS_patient0360_2CH_ES",
+        "patient_id": "patient0360",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.7124665497831503,
+        "myo_dice": 0.873756839069617,
+        "la_dice": 0.9418015447434447
+      },
+      {
+        "case_id": "CAMUS_patient0096_4CH_ES",
+        "patient_id": "patient0096",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.7689883871623511,
+        "myo_dice": 0.7361267040898155,
+        "la_dice": 0.9427489241874393
+      },
+      {
+        "case_id": "CAMUS_patient0291_4CH_ES",
+        "patient_id": "patient0291",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.813450304300922,
+        "myo_dice": 0.6439947992849017,
+        "la_dice": 0.8703545726972461
+      },
+      {
+        "case_id": "CAMUS_patient0096_4CH_ED",
+        "patient_id": "patient0096",
+        "view": "4CH",
+        "phase": "ED",
+        "lv_dice": 0.8176259751212313,
+        "myo_dice": 0.7497297686819918,
+        "la_dice": 0.9004413194704166
+      },
+      {
+        "case_id": "CAMUS_patient0175_4CH_ES",
+        "patient_id": "patient0175",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.8368428912783752,
+        "myo_dice": 0.8327764231313405,
+        "la_dice": 0.9266031906173151
+      },
+      {
+        "case_id": "CAMUS_patient0181_2CH_ES",
+        "patient_id": "patient0181",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.8390687170663512,
+        "myo_dice": 0.7540240882485367,
+        "la_dice": 0.924322226534346
+      },
+      {
+        "case_id": "CAMUS_patient0170_2CH_ED",
+        "patient_id": "patient0170",
+        "view": "2CH",
+        "phase": "ED",
+        "lv_dice": 0.8478872413995194,
+        "myo_dice": 0.7389417246441565,
+        "la_dice": 0.9421212642689153
+      },
+      {
+        "case_id": "CAMUS_patient0073_4CH_ES",
+        "patient_id": "patient0073",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.851252236135957,
+        "myo_dice": 0.7719550030602984,
+        "la_dice": 0.9024840218752059
+      },
+      {
+        "case_id": "CAMUS_patient0160_2CH_ES",
+        "patient_id": "patient0160",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.851572237455931,
+        "myo_dice": 0.8286885997667807,
+        "la_dice": 0.8906255309027896
+      },
+      {
+        "case_id": "CAMUS_patient0068_4CH_ES",
+        "patient_id": "patient0068",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.8517912347699582,
+        "myo_dice": 0.815595205325192,
+        "la_dice": 0.9455099131786964
+      }
+    ]
+  },
+  "Ensemble 40:60 (M1 + M2)": {
+    "weights": {
+      "model1_standard": 0.4,
+      "model2_nomirror": 0.6
+    },
+    "postprocess": true,
+    "num_cases": 400,
+    "overall": {
+      "lv_dice": {
+        "count": 400,
+        "mean": 0.937353048939198,
+        "std": 0.07500195244370902,
+        "median": 0.951356296732417,
+        "min": 0.0,
+        "max": 0.9839778734268366
+      },
+      "myo_dice": {
+        "count": 400,
+        "mean": 0.8801527383022889,
+        "std": 0.07672352862459986,
+        "median": 0.8939643398294977,
+        "min": 0.0,
+        "max": 0.9564138186533296
+      },
+      "la_dice": {
+        "count": 400,
+        "mean": 0.9000955203454554,
+        "std": 0.10104218530368132,
+        "median": 0.9264964494461702,
+        "min": 0.0,
+        "max": 0.986748531295552
+      }
+    },
+    "by_view": {
+      "4CH": {
+        "count": 200,
+        "mean": 0.9456185842228289,
+        "std": 0.03397406234095648,
+        "median": 0.9561631818664867,
+        "min": 0.7699885743303289,
+        "max": 0.9839778734268366
+      },
+      "2CH": {
+        "count": 200,
+        "mean": 0.9290875136555673,
+        "std": 0.09979835009527808,
+        "median": 0.945952481746656,
+        "min": 0.0,
+        "max": 0.9816405937995641
+      }
+    },
+    "by_phase": {
+      "ED": {
+        "count": 200,
+        "mean": 0.946279920954259,
+        "std": 0.07166846482024744,
+        "median": 0.9562905143072549,
+        "min": 0.0,
+        "max": 0.9839778734268366
+      },
+      "ES": {
+        "count": 200,
+        "mean": 0.9284261769241371,
+        "std": 0.07716760203025089,
+        "median": 0.9426048356500261,
+        "min": 0.0,
+        "max": 0.9816487718536577
+      }
+    },
+    "by_view_phase": {
+      "4CH_ED": {
+        "count": 100,
+        "mean": 0.9552315844729661,
+        "std": 0.023772560431836332,
+        "median": 0.9606280276811408,
+        "min": 0.8137468675757478,
+        "max": 0.9839778734268366
+      },
+      "4CH_ES": {
+        "count": 100,
+        "mean": 0.9360055839726917,
+        "std": 0.03947809071866072,
+        "median": 0.9450215618207729,
+        "min": 0.7699885743303289,
+        "max": 0.9816487718536577
+      },
+      "2CH_ED": {
+        "count": 100,
+        "mean": 0.9373282574355518,
+        "std": 0.09771048311410846,
+        "median": 0.950206177742817,
+        "min": 0.0,
+        "max": 0.9813431213088518
+      },
+      "2CH_ES": {
+        "count": 100,
+        "mean": 0.9208467698755827,
+        "std": 0.10117441938055391,
+        "median": 0.9373794493958264,
+        "min": 0.0,
+        "max": 0.9816405937995641
+      }
+    },
+    "ef_evaluation": {
+      "4CH": {
+        "n_patients": 100,
+        "ef_mae_percent": 4.959382614897672,
+        "ef_bias_percent": 1.21028233345002,
+        "ef_pearson_r": 0.8819719124149086,
+        "esc2021_grade_acc": 0.77
+      },
+      "2CH": {
+        "n_patients": 100,
+        "ef_mae_percent": 4.968606856899543,
+        "ef_bias_percent": -0.1774858047417638,
+        "ef_pearson_r": 0.8545586110736904,
+        "esc2021_grade_acc": 0.83
+      }
+    },
+    "worst_cases": [
+      {
+        "case_id": "CAMUS_patient0039_2CH_ED",
+        "patient_id": "patient0039",
+        "view": "2CH",
+        "phase": "ED",
+        "lv_dice": 0.0,
+        "myo_dice": 0.0,
+        "la_dice": 0.0
+      },
+      {
+        "case_id": "CAMUS_patient0039_2CH_ES",
+        "patient_id": "patient0039",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.0,
+        "myo_dice": 0.0,
+        "la_dice": 0.0
+      },
+      {
+        "case_id": "CAMUS_patient0360_2CH_ES",
+        "patient_id": "patient0360",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.6983854190222062,
+        "myo_dice": 0.8592715898564928,
+        "la_dice": 0.9463247863247863
+      },
+      {
+        "case_id": "CAMUS_patient0096_4CH_ES",
+        "patient_id": "patient0096",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.7699885743303289,
+        "myo_dice": 0.735051670754755,
+        "la_dice": 0.9431333240705821
+      },
+      {
+        "case_id": "CAMUS_patient0170_2CH_ED",
+        "patient_id": "patient0170",
+        "view": "2CH",
+        "phase": "ED",
+        "lv_dice": 0.7941605437684031,
+        "myo_dice": 0.6018645881094299,
+        "la_dice": 0.9322650301170587
+      },
+      {
+        "case_id": "CAMUS_patient0291_4CH_ES",
+        "patient_id": "patient0291",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.8117294642675198,
+        "myo_dice": 0.6486764222295298,
+        "la_dice": 0.8493091537132987
+      },
+      {
+        "case_id": "CAMUS_patient0096_4CH_ED",
+        "patient_id": "patient0096",
+        "view": "4CH",
+        "phase": "ED",
+        "lv_dice": 0.8137468675757478,
+        "myo_dice": 0.7398562822094795,
+        "la_dice": 0.8964382742204831
+      },
+      {
+        "case_id": "CAMUS_patient0175_4CH_ES",
+        "patient_id": "patient0175",
+        "view": "4CH",
+        "phase": "ES",
+        "lv_dice": 0.8307311214532352,
+        "myo_dice": 0.8294364508393285,
+        "la_dice": 0.9242240714813824
+      },
+      {
+        "case_id": "CAMUS_patient0160_2CH_ES",
+        "patient_id": "patient0160",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.8369703389830508,
+        "myo_dice": 0.8063588792475326,
+        "la_dice": 0.8851546321757138
+      },
+      {
+        "case_id": "CAMUS_patient0181_2CH_ES",
+        "patient_id": "patient0181",
+        "view": "2CH",
+        "phase": "ES",
+        "lv_dice": 0.8376260397443098,
+        "myo_dice": 0.753434173034122,
+        "la_dice": 0.9134172303214854
+      }
+    ]
+  }
+}

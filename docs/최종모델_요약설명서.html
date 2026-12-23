@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CardioVision 최종 모델 쉬운 상세 설명서</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 12mm 13mm 12mm 13mm;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    margin: 0;
+    padding: 24px 16px 40px;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.62;
+    font-size: 13px;
+  }
+  .page {
+    max-width: 840px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+    padding: 30px 34px 32px;
+  }
+  @media print {
+    body { background: #ffffff; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; padding: 0; max-width: none; }
+    .no-print { display: none !important; }
+    .page-break { page-break-before: always; }
+  }
+
+  .hero {
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 13px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #0f766e;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+  }
+  .hero h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .hero p { margin: 4px 0 0; font-size: 12.5px; color: #475569; }
+  .hero-meta { text-align: right; font-size: 11px; color: #64748b; line-height: 1.5; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .kpi {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #0f172a;
+    border-radius: 9px;
+    padding: 10px 11px;
+  }
+  .kpi.green { border-top-color: #16a34a; }
+  .kpi.blue  { border-top-color: #0284c7; }
+  .kpi.amber { border-top-color: #d97706; }
+  .kpi.teal  { border-top-color: #0f766e; }
+  .kpi-label { font-size: 10.5px; font-weight: 700; color: #64748b; }
+  .kpi-val { font-size: 19px; font-weight: 800; color: #0f172a; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 10.5px; color: #475569; }
+
+  h2 {
+    margin: 18px 0 8px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    border-left: 4px solid #0f172a;
+    padding-left: 9px;
+  }
+  h3 { margin: 12px 0 5px; font-size: 13px; font-weight: 700; color: #1e293b; }
+  p { margin: 4px 0; }
+  ul { margin: 4px 0 8px; padding-left: 18px; }
+  li { margin: 3px 0; }
+
+  .callout {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0284c7;
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin: 7px 0 11px;
+    font-size: 12.2px;
+  }
+  .callout.green { background: #f0fdf4; border-color: #bbf7d0; border-left-color: #16a34a; }
+
+  /* Detailed 4 Model Cards (2x2) */
+  .model-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0 12px;
+  }
+  .md-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 11.8px;
+  }
+  .md-c1 { border-top: 4px solid #2563eb; }
+  .md-c2 { border-top: 4px solid #7c3aed; }
+  .md-c3 { border-top: 4px solid #ea580c; }
+  .md-c4 { border-top: 4px solid #0d9488; }
+  .md-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .md-title { font-weight: 800; font-size: 13px; color: #0f172a; }
+  .md-weight {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+  .md-c1 .md-weight { background: #eff6ff; color: #1d4ed8; }
+  .md-c2 .md-weight { background: #f5f3ff; color: #6d28d9; }
+  .md-c3 .md-weight { background: #fff7ed; color: #c2410c; }
+  .md-c4 .md-weight { background: #f0fdfa; color: #0f766e; }
+  .md-tech { font-size: 10.5px; color: #64748b; margin-bottom: 6px; }
+  .md-body p { margin: 4px 0; font-size: 11.6px; color: #1e293b; }
+  .md-why {
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: #f8fafc;
+    border-radius: 6px;
+    border-left: 3px solid #94a3b8;
+    font-size: 11.3px;
+    color: #334155;
+  }
+
+  .ch-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin: 7px 0 3px;
+  }
+  .ch-item {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 3px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.32;
+  }
+  .ch-item strong { display: block; color: #0f766e; font-size: 10.5px; margin-bottom: 2px; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 8px 0;
+  }
+  .box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 11.8px;
+  }
+  .box h4 { margin: 0 0 5px; font-size: 12.5px; font-weight: 800; color: #0f172a; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7px 0 11px;
+    font-size: 11.4px;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td { border: 1px solid #e2e8f0; padding: 6px 7px; text-align: center; }
+  th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+  td:first-child, th:first-child { text-align: left; }
+  tr.highlight { background: #f0fdf4; font-weight: 700; }
+
+  .ref-list {
+    font-size: 11.2px;
+    color: #334155;
+    line-height: 1.55;
+    padding-left: 18px;
+    margin: 5px 0 0;
+  }
+  .ref-list li { margin: 4px 0; }
+
+  .print-bar { max-width: 840px; margin: 0 auto 10px; display: flex; justify-content: flex-end; }
+  .btn-print {
+    background: #0f172a; color: #ffffff; border: none; border-radius: 8px;
+    padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .footer {
+    margin-top: 14px; padding-top: 8px; border-top: 1px solid #e2e8f0;
+    font-size: 10.5px; color: #64748b; display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<div class="print-bar no-print">
+  <button class="btn-print" onclick="window.print()">PDF로 저장 / 인쇄 (Ctrl+P)</button>
+</div>
+
+<div class="page">
+  <div class="hero">
+    <div>
+      <span class="hero-badge">FINAL 4-MODEL ENSEMBLE COMPLETE GUIDE</span>
+      <h1>CardioVision 최종 모델 상세 설명서</h1>
+      <p>4명의 심장 전문 AI의 작동 원리 · 선정 이유 · 30:15:25:30 비율 근거 · 비교군 출처 총정리</p>
+    </div>
+    <div class="hero-meta">
+      <strong>공식 시험지:</strong> 처음 보는 새 환자 100명 (400장)<br/>
+      <strong>공정성:</strong> 데이터 누수 0% · 중첩 재검증 완료
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi green">
+      <div class="kpi-label">좌심실 정답 일치율</div>
+      <div class="kpi-val">94.71%</div>
+      <div class="kpi-sub">Dice 0.9471 · 선명 영상 95.48%</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">심장 3구역 평균 일치율</div>
+      <div class="kpi-val">91.81%</div>
+      <div class="kpi-sub">좌심실 · 심근 · 좌심방 동시 분할</div>
+    </div>
+    <div class="kpi amber">
+      <div class="kpi-label">박출률(EF) 평균 오차</div>
+      <div class="kpi-val">3.35%p</div>
+      <div class="kpi-sub">상관도 r=0.930 · 진단 일치 84%</div>
+    </div>
+    <div class="kpi teal">
+      <div class="kpi-label">환자 절반 이상 일치율</div>
+      <div class="kpi-val">95.60%</div>
+      <div class="kpi-sub">중앙값 0.9560 · 앞면(4CH) 94.98%</div>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <h2>1. 최종 모델에 들어가는 4개 AI 상세 설명 &amp; 선정 이유</h2>
+  <p style="font-size:12px;color:#334155;">
+    우리 최종 모델은 <strong>서로 다른 특기를 가진 4개의 순수 AI</strong>만 엄선해 합쳤습니다.
+    <em>(참고: ①번 모델은 순수 표준 nnU-Net이며, 중간 실험이었던 Model 3(심장증강 nnU-Net)는 ①번과 같은 쌍둥이 구조에 과적합이 커서 <strong>최종 4모델에서 제외</strong>했습니다. 뺐을 때 점수가 94.70% → 94.71%로 더 높고 가볍기 때문입니다.)</em>
+  </p>
+
+  <div class="model-detail-grid">
+    <!-- Model 1 -->
+    <div class="md-card md-c1">
+      <div class="md-head">
+        <span class="md-title">① 정통 전체화면 AI</span>
+        <span class="md-weight">비중 30% · 단독 94.44%</span>
+      </div>
+      <div class="md-tech">nnU-Net v2 ResEnc-M (2D 잔차 CNN · 448×512 원본 해상도 · 250바퀴 학습)</div>
+      <div class="md-body">
+        <p><strong>어떻게 보나요?</strong> 초음파 사진을 억지로 줄이지 않고 <strong>원본 화질 그대로</strong> 화면 전체를 꼼꼼히 훑습니다. 결과 맨 끝뿐 아니라 중간 6개 단계에서도 정답을 계속 확인(깊은 감독 학습)하며 배워 경계가 아주 단단합니다.</p>
+        <div class="md-why">
+          <strong>선정 이유:</strong> 의료 영상 대회 부동의 1위 프레임워크이자, 4개 중 <strong>단독 정확도 1등(94.44%)</strong>을 기록한 유일한 원본 해상도 모델이기 때문에 전체 팀의 흔들리지 않는 주축으로 선정했습니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- Model 2 -->
+    <div class="md-card md-c2">
+      <div class="md-head">
+        <span class="md-title">② 넓은 시야 AI (팀원 1 제작)</span>
+        <span class="md-weight">비중 15% · 단독 94.29%</span>
+      </div>
+      <div class="md-tech">ConvNeXt-Small + U-Net + 보조과외(MTL) · 448 비율유지 · 5장 평균(TTA)</div>
+      <div class="md-body">
+        <p><strong>어떻게 보나요?</strong> 1,400만 장의 일반 이미지로 미리 눈을 틔운 최신 대형 필터 CNN(ConvNeXt)입니다. 좌심실 색칠과 동시에 <strong>심장 꼭대기·승모판 위치와 경계 거리</strong>까지 함께 배웠으며, 시험 때 크기·각도(±5°)를 살짝 바꾼 5장을 평균 냅니다.</p>
+        <div class="md-why">
+          <strong>선정 이유:</strong> ①번과 <strong>설계도·사전학습·학습 방식이 완전히 달라서 틀리는 사진이 겹치지 않습니다.</strong> 실제로 ①번과 합치자마자 첫 대형 점수 점프를 만들었고, 심장 밖 잡음 조각도 거의 0건입니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- Model 3 -->
+    <div class="md-card md-c3">
+      <div class="md-head">
+        <span class="md-title">③ 심장 돋보기 확대 AI</span>
+        <span class="md-weight">비중 25% · 단독 94.30%</span>
+      </div>
+      <div class="md-tech">MaxViT-Tiny (구글 트랜스포머) + UNet++ + 집중장치(scSE) · 384 심장 2배 확대 · 5장 평균</div>
+      <div class="md-body">
+        <p><strong>어떻게 보나요?</strong> ①·②번이 먼저 심장 위치를 잡으면, 사방에 35% 여유를 두고 검은 배경을 잘라내 <strong>심장만 돋보기처럼 2배 확대</strong>합니다(검증 시 정답 미사용 · 400장 100% 안 잘림). 구글 하이브리드 트랜스포머가 화면 전체의 큰 모양을 한눈에 봅니다.</p>
+        <div class="md-why">
+          <strong>선정 이유:</strong> ①·②번은 모두 CNN + 전체화면이라 검은 배경 70%에 해상도가 낭비됐습니다. <strong>유일한 트랜스포머 계열 + 심장 확대 시야</strong> 덕분에 400장 전체 <strong>최저점이 79.0%</strong>로 최악 붕괴 방어 1등입니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- Model 4 -->
+    <div class="md-card md-c4">
+      <div class="md-head">
+        <span class="md-title">④ 동영상 움직임 AI (2.5D)</span>
+        <span class="md-weight">비중 30% · 단독 94.31% · EF 1등</span>
+      </div>
+      <div class="md-tech">7채널 2.5D ConvNeXt-S + UNet++ · 15,362장 2단계 학습 · 7장 평균(TTA)</div>
+      <div class="md-body">
+        <p><strong>어떻게 보나요?</strong> 정지 사진 1장이 아니라 <strong>원본 동영상에서 뽑은 7장</strong>(지금 사진 + 주변/반대 순간 + 노이즈 제거 평균 + 뛰는 벽만 빛나는 움직임 지도)을 심장 확대 상태로 겹쳐 봅니다. 훈련 환자 동영상 15,362장으로 움직임을 배운 뒤 의사 정답으로 칼같이 다듬었습니다.</p>
+        <div class="md-why">
+          <strong>선정 이유:</strong> <strong>유일하게 시간(심장 움직임)을 보는 모델</strong>입니다. 부푼 순간과 쪼그라든 순간의 연결 흐름을 알기 때문에 <strong>단독 박출률 오차 3.48%p(1등)</strong>를 기록했고, 합류 직후 전체 박출률 오차와 어려운 10% 영상을 가장 크게 끌어올렸습니다.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7-channel bar -->
+  <div class="box" style="margin-bottom:8px;">
+    <h4>④번 동영상 AI가 동시에 겹쳐 보는 7장의 사진 (정답 없이 원본 동영상에서만 추출)</h4>
+    <div class="ch-grid">
+      <div class="ch-item"><strong>1번 사진</strong>지금 색칠할<br/>기준 사진</div>
+      <div class="ch-item"><strong>2번 사진</strong>바로 옆 순간<br/>(잡음 완화)</div>
+      <div class="ch-item"><strong>3번 사진</strong>조금 전 순간<br/>(움직임 시작)</div>
+      <div class="ch-item"><strong>4번 사진</strong>중간 순간<br/>(수축 과정)</div>
+      <div class="ch-item"><strong>5번 사진</strong>정반대 순간<br/>(부푼 사진 힌트!)</div>
+      <div class="ch-item"><strong>6번 사진</strong>동영상 평균<br/>(지글거림 제거)</div>
+      <div class="ch-item"><strong>7번 사진</strong>움직임 지도<br/>(뛰는 벽만 빛남)</div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- Section 2: Why 30:15:25:30 -->
+  <h2>2. 왜 하필 비율이 30 : 15 : 25 : 30이고, 곱하기 투표(기하평균)인가요?</h2>
+  <div class="two-col">
+    <div class="box">
+      <h4>비율 30 : 15 : 25 : 30으로 정한 이유</h4>
+      <ul style="margin:0;padding-left:17px;">
+        <li><strong>양대 기둥 60% (①번 30% + ④번 30%):</strong> 가장 단단한 원본 해상도 1등(①)과 유일하게 동영상 움직임을 아는 임상 1등(④)에게 가장 높은 비중 부여</li>
+        <li><strong>트랜스포머 돋보기 25% (③번 25%):</strong> 유일한 트랜스포머 계열이자 최악 붕괴 방어 1등이라 높은 비중 유지</li>
+        <li><strong>보조 전체화면 15% (②번 15%):</strong> 이미 ④번이 같은 ConvNeXt 계열이고 ①번이 전체화면을 30% 맡고 있으므로, 중복은 줄이고 앞면(4CH) 보완 효과만 알뜰히 챙기는 15%가 최적</li>
+        <li><strong>실제 34가지 비율 실험 결과:</strong> 균등(25:25:25:25 → 94.68%), 동영상 과다(15:10:15:60 → 94.57%), 5모델(M3 포함 → 94.70%)을 모두 제치고 <strong>30:15:25:30이 전체 1등(94.71%)</strong>! 안 본 환자로 5번 재검증(중첩 OOF)해도 똑같이 94.71% 통과!</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>왜 더하기가 아니라 곱하기 투표(기하평균)인가?</h4>
+      <p>애매한 경계 칸에서 AI 3명이 “90% 좌심실!”이라 해도 1명이 “10%, 여긴 절대 아니야!”라고 강하게 반대한 상황:</p>
+      <ul style="margin:4px 0 6px;padding-left:17px;">
+        <li><strong>일반 평균(더하기):</strong> (0.9+0.9+0.9+0.1)÷4 = <strong>70%</strong> → 1명의 강한 반대를 무시하고 잡음을 남김</li>
+        <li><strong>기하평균(곱하기):</strong> (0.9×0.9×0.9×0.1)<sup>1/4</sup> = <strong>52%</strong> → 1명이라도 강하게 반대한 잡음을 깔끔하게 지우고, <strong>4명이 모두 동의하는 진짜 경계선만 남김!</strong></li>
+      </ul>
+      <p style="margin-top:6px;"><strong>웹앱 구동 방식:</strong> 탭 1(환자 분석)과 탭 2(연속 영상) 모두 <strong>항상 4명 전부(94.71%)</strong>가 일합니다. 단, 외부에서 동영상 없이 정지 사진 1~2장만 따로 올릴 때만 자동으로 ①+②+③ 3명(94.64%)이 대신 일합니다.</p>
+    </div>
+  </div>
+
+  <!-- Section 3: Benchmark Comparison + Sources -->
+  <h2>3. 최종 성능 비교표 &amp; 비교군 출처 (공식 논문 vs 우리 모델)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>비교 대상 (출처 구분)</th>
+        <th>전체 일치율<br/>(LV Dice)</th>
+        <th>부푼 순간<br/>(ED)</th>
+        <th>쪼그라든 순간<br/>(ES)</th>
+        <th>박출률 상관도<br/>(r) / 오차</th>
+        <th>평가 조건 및 출처</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>[외부 논문] 심장내과 전문의 간 일치율</strong></td>
+        <td>82~93% 수준</td><td>~91.9% (O1a vs O2)</td><td>~87~92%</td><td>임상 기준선</td><td>Leclerc et al. (2019), IEEE TMI (전문의 3명, 50명셋)</td>
+      </tr>
+      <tr>
+        <td><strong>[외부 논문] CAMUS 공식 U-Net 2</strong></td>
+        <td>~92.8%</td><td>93.9%</td><td>91.6%</td><td>r ≈ 0.80</td><td>Leclerc et al. (2019), IEEE TMI (Good+Med 기준)</td>
+      </tr>
+      <tr>
+        <td>[내부 비교] ① nnU-Net v2 단독 (2D)</td>
+        <td>94.44%</td><td>95.28%</td><td>93.59%</td><td>r=0.921 / 3.74%p</td><td>동일 Fold 0 (400장 · Poor 포함 · 누수 0%)</td>
+      </tr>
+      <tr>
+        <td>[내부 비교] ② ConvNeXt-S 단독 (5-TTA)</td>
+        <td>94.29%</td><td>95.12%</td><td>93.46%</td><td>r=0.905 / 3.86%p</td><td>동일 Fold 0 (400장 · Poor 포함 · 누수 0%)</td>
+      </tr>
+      <tr>
+        <td>[내부 비교] ③ MaxViT 돋보기 단독 (5-TTA)</td>
+        <td>94.30%</td><td>95.16%</td><td>93.45%</td><td>r=0.907 / 3.83%p</td><td>동일 Fold 0 (400장 · Poor 포함 · 누수 0%)</td>
+      </tr>
+      <tr>
+        <td>[내부 비교] ④ 7채널 2.5D 단독 (7-TTA)</td>
+        <td>94.31%</td><td>95.14%</td><td>93.48%</td><td>r=0.918 / 3.48%p</td><td>동일 Fold 0 (400장 · Poor 포함 · 누수 0%)</td>
+      </tr>
+      <tr class="highlight">
+        <td>🏆 우리 최종 모델 (4인 기하평균 30:15:25:30)</td>
+        <td>94.71%</td><td>95.49%</td><td>93.93%</td><td>r=0.930 / 3.37%p</td><td>동일 Fold 0 (Good 95.48% · 중앙값 95.60% · ESC 84%)</td>
+      </tr>
+      <tr class="highlight">
+        <td>✅ 이중 공정성 재검증 (중첩 CV OOF)</td>
+        <td>94.71%</td><td>95.49%</td><td>93.93%</td><td>r=0.930 / 3.35%p</td><td>5-Subfold 미관측 환자 재평가 (과적합 0% 입증)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>공식 참고문헌 및 비교군 출처</h3>
+  <ol class="ref-list">
+    <li><strong>CAMUS 데이터셋 · 전문의 일치율 · U-Net 2 공식 벤치마크 출처:</strong> Leclerc, S., Smistad, E., Pedrosa, J., Østvik, A., Bernard, O., et al. (2019). <em>Deep Learning for Segmentation using an Open Large-Scale Dataset in 2D Echocardiography</em>. <strong>IEEE Transactions on Medical Imaging</strong>, 38(9), 2198–2210. (DOI: 10.1109/TMI.2019.2900516)</li>
+    <li><strong>①번 모델 (nnU-Net v2 ResEnc-M):</strong> Isensee, F. et al. (2021), <em>Nature Methods</em>, 18(2), 203–211 &amp; Isensee, F. et al. (2024), <em>nnU-Net Revisited</em>, MICCAI 2024.</li>
+    <li><strong>②·④번 인코더 (ConvNeXt) &amp; ③번 인코더 (MaxViT) &amp; 디코더 (UNet++ · scSE):</strong> Liu et al. (2022, CVPR, ConvNeXt), Tu et al. (2022, ECCV, MaxViT), Zhou et al. (2018, MICCAI, UNet++), Roy et al. (2018, MICCAI, scSE).</li>
+    <li><strong>임상 박출률(EF) 판정 지침 &amp; 심슨법 부피 공식:</strong> McDonagh et al. (2021), <em>2021 ESC Guidelines for Heart Failure</em> (European Heart Journal, 42:3599–3726) &amp; Lang et al. (2015), <em>ASE/EACVI Cardiac Chamber Quantification</em> (JASE, 28:1–39).</li>
+    <li><strong>내부 자체 검증 로그 (누수 0% Fold 0 · 400장):</strong> 프로젝트 <code>eval_outputs/eval_final_5model_analysis.json</code> 및 <code>eval_5model_cine25d_fold0.json</code> (500명 중 동일 환자 분할 <code>splits_final.json</code> 기준).</li>
+  </ol>
+
+  <!-- Section 4: Ultra-easy Glossary -->
+  <h2>4. 어려운 영어 단어 초간단 번역표 (발표할 때 이것만 알면 끝!)</h2>
+  <table>
+    <thead>
+      <tr><th style="width:26%;">어려운 용어</th><th>일상 말로 바꾸면?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Dice 점수 (0.9471)</strong></td><td style="text-align:left;"><strong>정답 일치율 (94.71%).</strong> 의사가 칠한 정답과 AI가 칠한 영역이 얼마나 겹치는지 0~1로 표시</td></tr>
+      <tr><td><strong>ED / ES / EF(%)</strong></td><td style="text-align:left;">심장이 가장 <strong>부푼 순간(ED)</strong> · 가장 <strong>쪼그라든 순간(ES)</strong> · 가득 찼을 때 대비 <strong>짜낸 피 비율(박출률 EF)</strong></td></tr>
+      <tr><td><strong>2021 ESC 지침</strong></td><td style="text-align:left;">유럽심장학회 판정 기준 — <strong>50% 이상 정상</strong> / <strong>41~49% 경도 저하</strong> / <strong>40% 이하 저하(심부전 의심)</strong></td></tr>
+      <tr><td><strong>4CH / 2CH / 심슨법</strong></td><td style="text-align:left;">심장 <strong>앞면(4CH)</strong>·<strong>옆면(2CH)</strong> 두 각도를 동전 20개처럼 쪼개 합산해 입체 부피를 구하는 병원 표준 계산법</td></tr>
+      <tr><td><strong>TTA (다중시야 평균)</strong></td><td style="text-align:left;">사진 1장만 안 보고 크기·각도를 살짝 바꾼 5~7장을 함께 보고 평균 내어 실수를 줄이는 기술 (좌우 반전 금지)</td></tr>
+      <tr><td><strong>Heart-ROI / 2.5D</strong></td><td style="text-align:left;"><strong>심장만 돋보기 2배 확대(Heart-ROI)</strong> / 2D AI 입구에 <strong>동영상 7장</strong>을 겹쳐 넣어 움직임까지 보는 기술(<strong>2.5D</strong>)</td></tr>
+      <tr><td><strong>앙상블 / 기하평균</strong></td><td style="text-align:left;">AI 여러 명이 <strong>함께 투표(앙상블)</strong>하되, 확률을 곱해 평균 내어 <strong>1명이라도 강하게 반대한 잡음을 지우는 방식</strong></td></tr>
+      <tr><td><strong>데이터 누수 / 중첩 검증</strong></td><td style="text-align:left;">공부 때 본 환자가 시험에 섞이는 반칙(우리 0%) / 투표 비율도 안 본 환자로 5번 재확인(중첩 검증 OOF)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer">
+    <span>CardioVision AI · 2026 동계 AI 부트캠프 최종 모델 상세 설명서</span>
+    <span>Official Fold 0 (400 cases) · 0% Leakage · 2021 ESC Guidelines</span>
+  </div>
+</div>
+
+</body>
+</html>

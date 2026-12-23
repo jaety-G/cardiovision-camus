@@ -1,0 +1,232 @@
+{
+  "champion": "4M Clean GeoMean (M1:30, TM:15, S2:25, C25D:30) + v2 PP",
+  "overall_mean_lv": 0.9471182122560694,
+  "best3_grid": "/home/ayu/bootcamp/eval_outputs/best_worst_champion/best3_summary.png",
+  "worst3_grid": "/home/ayu/bootcamp/eval_outputs/best_worst_champion/worst3_summary.png",
+  "best3": [
+    {
+      "patient_id": "patient0081",
+      "mean_lv_dice": 0.9770020208699384,
+      "mean3_dice": 0.9520269915499441,
+      "pred_ef": 32.055902820385704,
+      "gt_ef": 32.85870990850919,
+      "ef_diff": -0.8028070881234868,
+      "q_4ch": "Good",
+      "q_2ch": "Good",
+      "frames": {
+        "4CH_ED": {
+          "lv_dice": 0.9774901802799879,
+          "myo_dice": 0.9018503620273531,
+          "la_dice": 0.9518746502518187,
+          "quality": "Good"
+        },
+        "4CH_ES": {
+          "lv_dice": 0.9694889275621478,
+          "myo_dice": 0.9235928508822072,
+          "la_dice": 0.9507741167129813,
+          "quality": "Good"
+        },
+        "2CH_ED": {
+          "lv_dice": 0.9782517958744316,
+          "myo_dice": 0.9283021200321404,
+          "la_dice": 0.9812592124657823,
+          "quality": "Good"
+        },
+        "2CH_ES": {
+          "lv_dice": 0.9827771797631862,
+          "myo_dice": 0.9040399399675335,
+          "la_dice": 0.9746225627797588,
+          "quality": "Good"
+        }
+      },
+      "png_path": "/home/ayu/bootcamp/eval_outputs/best_worst_champion/best1_patient0081.png"
+    },
+    {
+      "patient_id": "patient0052",
+      "mean_lv_dice": 0.9765696289408354,
+      "mean3_dice": 0.9408670028618018,
+      "pred_ef": 10.762792305277522,
+      "gt_ef": 9.218283617762856,
+      "ef_diff": 1.544508687514666,
+      "q_4ch": "Good",
+      "q_2ch": "Good",
+      "frames": {
+        "4CH_ED": {
+          "lv_dice": 0.9803143858283044,
+          "myo_dice": 0.880752165645468,
+          "la_dice": 0.9472846701822555,
+          "quality": "Good"
+        },
+        "4CH_ES": {
+          "lv_dice": 0.9718970711710376,
+          "myo_dice": 0.9084286059116543,
+          "la_dice": 0.9705816638117226,
+          "quality": "Good"
+        },
+        "2CH_ED": {
+          "lv_dice": 0.9698931098202163,
+          "myo_dice": 0.8926164735540796,
+          "la_dice": 0.9359854368121315,
+          "quality": "Good"
+        },
+        "2CH_ES": {
+          "lv_dice": 0.9841739489437831,
+          "myo_dice": 0.9195044472681068,
+          "la_dice": 0.9289720553928624,
+          "quality": "Good"
+        }
+      },
+      "png_path": "/home/ayu/bootcamp/eval_outputs/best_worst_champion/best2_patient0052.png"
+    },
+    {
+      "patient_id": "patient0379",
+      "mean_lv_dice": 0.9759984523541986,
+      "mean3_dice": 0.9531695218293534,
+      "pred_ef": 33.0557201516701,
+      "gt_ef": 38.85321279388003,
+      "ef_diff": -5.7974926422099315,
+      "q_4ch": "Good",
+      "q_2ch": "Good",
+      "frames": {
+        "4CH_ED": {
+          "lv_dice": 0.9745100426049909,
+          "myo_dice": 0.9211034757494273,
+          "la_dice": 0.9430317483976748,
+          "quality": "Good"
+        },
+        "4CH_ES": {
+          "lv_dice": 0.9719039445810332,
+          "myo_dice": 0.9404288219653397,
+          "la_dice": 0.9670252689517138,
+          "quality": "Good"
+        },
+        "2CH_ED": {
+          "lv_dice": 0.9829722742266203,
+          "myo_dice": 0.9288675611268893,
+          "la_dice": 0.9416156103588529,
+          "quality": "Good"
+        },
+        "2CH_ES": {
+          "lv_dice": 0.9746075480041498,
+          "myo_dice": 0.928699173274844,
+          "la_dice": 0.9632687927107062,
+          "quality": "Good"
+        }
+      },
+      "png_path": "/home/ayu/bootcamp/eval_outputs/best_worst_champion/best3_patient0379.png"
+    }
+  ],
+  "worst3": [
+    {
+      "patient_id": "patient0096",
+      "mean_lv_dice": 0.8702986215160493,
+      "mean3_dice": 0.8724219328966023,
+      "pred_ef": 48.33094495642708,
+      "gt_ef": 44.83917736834023,
+      "ef_diff": 3.4917675880868515,
+      "q_4ch": "Good",
+      "q_2ch": "Medium",
+      "frames": {
+        "4CH_ED": {
+          "lv_dice": 0.8558947862846407,
+          "myo_dice": 0.7845659163987139,
+          "la_dice": 0.9025969194136468,
+          "quality": "Good"
+        },
+        "4CH_ES": {
+          "lv_dice": 0.8005348123204913,
+          "myo_dice": 0.7493040706822125,
+          "la_dice": 0.9361339879632563,
+          "quality": "Good"
+        },
+        "2CH_ED": {
+          "lv_dice": 0.9548600301731364,
+          "myo_dice": 0.9126268747159522,
+          "la_dice": 0.9246608527131783,
+          "quality": "Medium"
+        },
+        "2CH_ES": {
+          "lv_dice": 0.8699048572859289,
+          "myo_dice": 0.8566148990947595,
+          "la_dice": 0.9213651877133106,
+          "quality": "Medium"
+        }
+      },
+      "png_path": "/home/ayu/bootcamp/eval_outputs/best_worst_champion/worst1_patient0096.png"
+    },
+    {
+      "patient_id": "patient0360",
+      "mean_lv_dice": 0.8770237708382909,
+      "mean3_dice": 0.895625019859989,
+      "pred_ef": 66.85964375684888,
+      "gt_ef": 78.8285418177516,
+      "ef_diff": -11.968898060902717,
+      "q_4ch": "Good",
+      "q_2ch": "Medium",
+      "frames": {
+        "4CH_ED": {
+          "lv_dice": 0.9683954029677044,
+          "myo_dice": 0.9181314913615761,
+          "la_dice": 0.9498167465463773,
+          "quality": "Good"
+        },
+        "4CH_ES": {
+          "lv_dice": 0.9014366378386105,
+          "myo_dice": 0.9067714482053812,
+          "la_dice": 0.9311705392371766,
+          "quality": "Good"
+        },
+        "2CH_ED": {
+          "lv_dice": 0.9081103166496425,
+          "myo_dice": 0.9182167455371785,
+          "la_dice": 0.7794554136017551,
+          "quality": "Medium"
+        },
+        "2CH_ES": {
+          "lv_dice": 0.7301527258972056,
+          "myo_dice": 0.8903243170501951,
+          "la_dice": 0.945518453427065,
+          "quality": "Medium"
+        }
+      },
+      "png_path": "/home/ayu/bootcamp/eval_outputs/best_worst_champion/worst2_patient0360.png"
+    },
+    {
+      "patient_id": "patient0291",
+      "mean_lv_dice": 0.8831296103479205,
+      "mean3_dice": 0.870773860011322,
+      "pred_ef": 58.83534943116779,
+      "gt_ef": 63.60720502627784,
+      "ef_diff": -4.771855595110047,
+      "q_4ch": "Good",
+      "q_2ch": "Poor",
+      "frames": {
+        "4CH_ED": {
+          "lv_dice": 0.9244398124022929,
+          "myo_dice": 0.8377244504111429,
+          "la_dice": 0.9531008749356665,
+          "quality": "Good"
+        },
+        "4CH_ES": {
+          "lv_dice": 0.8257888617136442,
+          "myo_dice": 0.6426461901949203,
+          "la_dice": 0.8698144720805309,
+          "quality": "Good"
+        },
+        "2CH_ED": {
+          "lv_dice": 0.927591290542073,
+          "myo_dice": 0.9011968495108894,
+          "la_dice": 0.9649615513206286,
+          "quality": "Poor"
+        },
+        "2CH_ES": {
+          "lv_dice": 0.8546984767336718,
+          "myo_dice": 0.8118852954902943,
+          "la_dice": 0.9354381948001085,
+          "quality": "Poor"
+        }
+      },
+      "png_path": "/home/ayu/bootcamp/eval_outputs/best_worst_champion/worst3_patient0291.png"
+    }
+  ]
+}

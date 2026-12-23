@@ -1,0 +1,287 @@
+{
+  "model": "nnU-Net v2 (ResEnc-M, 2D, Fold 0)",
+  "source": "/home/ayu/bootcamp/nnUNet_data/nnUNet_results/Dataset001_CAMUS/nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__2d/fold_0/validation (+ anatomical 3-class postprocess)",
+  "num_cases": 400,
+  "overall": {
+    "lv_dice": {
+      "count": 400,
+      "mean": 0.9443831059202629,
+      "std": 0.030644751628582434,
+      "median": 0.9516623677928655,
+      "min": 0.7521309239686328,
+      "max": 0.9861684470357918
+    },
+    "myo_dice": {
+      "count": 400,
+      "mean": 0.8889897176868921,
+      "std": 0.04057338215511409,
+      "median": 0.8993661763928593,
+      "min": 0.6335285359801489,
+      "max": 0.9614176047094387
+    },
+    "la_dice": {
+      "count": 400,
+      "mean": 0.9080623857977673,
+      "std": 0.07370052819758215,
+      "median": 0.9282876363805233,
+      "min": 0.45269043642437007,
+      "max": 0.9810194632786957
+    }
+  },
+  "by_view": {
+    "4CH": {
+      "count": 200,
+      "mean": 0.9467386246148217,
+      "std": 0.031874377901958864,
+      "median": 0.9550328262574092,
+      "min": 0.7610547044832613,
+      "max": 0.9827129008418948
+    },
+    "2CH": {
+      "count": 200,
+      "mean": 0.9420275872257039,
+      "std": 0.029174110123143353,
+      "median": 0.9470195448475287,
+      "min": 0.7521309239686328,
+      "max": 0.9861684470357918
+    }
+  },
+  "by_phase": {
+    "ED": {
+      "count": 200,
+      "mean": 0.9528296699686297,
+      "std": 0.021735959874187742,
+      "median": 0.9589705288751489,
+      "min": 0.8288759752143063,
+      "max": 0.9827129008418948
+    },
+    "ES": {
+      "count": 200,
+      "mean": 0.935936541871896,
+      "std": 0.035539566185540106,
+      "median": 0.9450505597065331,
+      "min": 0.7521309239686328,
+      "max": 0.9861684470357918
+    }
+  },
+  "by_view_phase": {
+    "4CH_ED": {
+      "count": 100,
+      "mean": 0.9557514717882445,
+      "std": 0.022643839199947464,
+      "median": 0.961769341998578,
+      "min": 0.8288759752143063,
+      "max": 0.9827129008418948
+    },
+    "4CH_ES": {
+      "count": 100,
+      "mean": 0.9377257774413992,
+      "std": 0.03683402844134407,
+      "median": 0.9474621477080063,
+      "min": 0.7610547044832613,
+      "max": 0.982182565372815
+    },
+    "2CH_ED": {
+      "count": 100,
+      "mean": 0.949907868149015,
+      "std": 0.020373674137114155,
+      "median": 0.9524907116664321,
+      "min": 0.8867010900745841,
+      "max": 0.9809989759927181
+    },
+    "2CH_ES": {
+      "count": 100,
+      "mean": 0.9341473063023932,
+      "std": 0.03410239214847953,
+      "median": 0.9372202243241242,
+      "min": 0.7521309239686328,
+      "max": 0.9861684470357918
+    }
+  },
+  "ef_evaluation": {
+    "4CH": {
+      "n_patients": 100,
+      "gt_ef_mean": 49.614402784691556,
+      "gt_ef_std": 13.439116393770314,
+      "la_interface_rate": 1.0,
+      "pred_ef_mean": 50.98415733779039,
+      "ef_mae_percent": 5.095155128422373,
+      "ef_bias_percent": 1.3697545530988537,
+      "ef_pearson_r": 0.8800108602513906,
+      "esc2021_grade_acc": 0.8
+    },
+    "2CH": {
+      "n_patients": 100,
+      "gt_ef_mean": 54.064173587448074,
+      "gt_ef_std": 12.809371784025618,
+      "la_interface_rate": 1.0,
+      "pred_ef_mean": 53.271177270405715,
+      "ef_mae_percent": 4.7831201930471705,
+      "ef_bias_percent": -0.7929963170423643,
+      "ef_pearson_r": 0.883402937485815,
+      "esc2021_grade_acc": 0.85
+    }
+  },
+  "worst_cases": [
+    {
+      "case_id": "CAMUS_patient0360_2CH_ES",
+      "patient_id": "patient0360",
+      "view": "2CH",
+      "phase": "ES",
+      "lv_dice": 0.7521309239686328,
+      "myo_dice": 0.8954434499593165,
+      "la_dice": 0.9232320177428298,
+      "n_pred_lv": 12810,
+      "n_ref_lv": 7721,
+      "prediction_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_results/Dataset001_CAMUS/nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__2d/fold_0/validation/CAMUS_patient0360_2CH_ES.nii.gz",
+      "reference_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_raw/Dataset001_CAMUS/labelsTr/CAMUS_patient0360_2CH_ES.nii.gz",
+      "dx_px": 4.4,
+      "dy_px": -14.5,
+      "suspected_lv_rv_swap": false
+    },
+    {
+      "case_id": "CAMUS_patient0096_4CH_ES",
+      "patient_id": "patient0096",
+      "view": "4CH",
+      "phase": "ES",
+      "lv_dice": 0.7610547044832613,
+      "myo_dice": 0.7360439169842617,
+      "la_dice": 0.9399802566633761,
+      "n_pred_lv": 14879,
+      "n_ref_lv": 24222,
+      "prediction_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_results/Dataset001_CAMUS/nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__2d/fold_0/validation/CAMUS_patient0096_4CH_ES.nii.gz",
+      "reference_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_raw/Dataset001_CAMUS/labelsTr/CAMUS_patient0096_4CH_ES.nii.gz",
+      "dx_px": -8.6,
+      "dy_px": 4.5,
+      "suspected_lv_rv_swap": false
+    },
+    {
+      "case_id": "CAMUS_patient0291_4CH_ES",
+      "patient_id": "patient0291",
+      "view": "4CH",
+      "phase": "ES",
+      "lv_dice": 0.8198828275456628,
+      "myo_dice": 0.6335285359801489,
+      "la_dice": 0.9042648635637541,
+      "n_pred_lv": 20292,
+      "n_ref_lv": 29037,
+      "prediction_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_results/Dataset001_CAMUS/nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__2d/fold_0/validation/CAMUS_patient0291_4CH_ES.nii.gz",
+      "reference_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_raw/Dataset001_CAMUS/labelsTr/CAMUS_patient0291_4CH_ES.nii.gz",
+      "dx_px": -7.8,
+      "dy_px": 12.3,
+      "suspected_lv_rv_swap": false
+    },
+    {
+      "case_id": "CAMUS_patient0096_4CH_ED",
+      "patient_id": "patient0096",
+      "view": "4CH",
+      "phase": "ED",
+      "lv_dice": 0.8288759752143063,
+      "myo_dice": 0.7817827483891356,
+      "la_dice": 0.9042383842403741,
+      "n_pred_lv": 25950,
+      "n_ref_lv": 36344,
+      "prediction_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_results/Dataset001_CAMUS/nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__2d/fold_0/validation/CAMUS_patient0096_4CH_ED.nii.gz",
+      "reference_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_raw/Dataset001_CAMUS/labelsTr/CAMUS_patient0096_4CH_ED.nii.gz",
+      "dx_px": -6.9,
+      "dy_px": -4.8,
+      "suspected_lv_rv_swap": false
+    },
+    {
+      "case_id": "CAMUS_patient0181_2CH_ES",
+      "patient_id": "patient0181",
+      "view": "2CH",
+      "phase": "ES",
+      "lv_dice": 0.843978654343401,
+      "myo_dice": 0.7541179994010183,
+      "la_dice": 0.9037246082840933,
+      "n_pred_lv": 20553,
+      "n_ref_lv": 15801,
+      "prediction_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_results/Dataset001_CAMUS/nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__2d/fold_0/validation/CAMUS_patient0181_2CH_ES.nii.gz",
+      "reference_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_raw/Dataset001_CAMUS/labelsTr/CAMUS_patient0181_2CH_ES.nii.gz",
+      "dx_px": 2.5,
+      "dy_px": 0.8,
+      "suspected_lv_rv_swap": false
+    },
+    {
+      "case_id": "CAMUS_patient0175_4CH_ES",
+      "patient_id": "patient0175",
+      "view": "4CH",
+      "phase": "ES",
+      "lv_dice": 0.8470448910106954,
+      "myo_dice": 0.8217367690543721,
+      "la_dice": 0.9307515276565352,
+      "n_pred_lv": 11444,
+      "n_ref_lv": 15577,
+      "prediction_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_results/Dataset001_CAMUS/nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__2d/fold_0/validation/CAMUS_patient0175_4CH_ES.nii.gz",
+      "reference_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_raw/Dataset001_CAMUS/labelsTr/CAMUS_patient0175_4CH_ES.nii.gz",
+      "dx_px": -1.8,
+      "dy_px": 5.8,
+      "suspected_lv_rv_swap": false
+    },
+    {
+      "case_id": "CAMUS_patient0073_4CH_ES",
+      "patient_id": "patient0073",
+      "view": "4CH",
+      "phase": "ES",
+      "lv_dice": 0.8628946434905995,
+      "myo_dice": 0.7744253180797604,
+      "la_dice": 0.9091688654353562,
+      "n_pred_lv": 20001,
+      "n_ref_lv": 25103,
+      "prediction_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_results/Dataset001_CAMUS/nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__2d/fold_0/validation/CAMUS_patient0073_4CH_ES.nii.gz",
+      "reference_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_raw/Dataset001_CAMUS/labelsTr/CAMUS_patient0073_4CH_ES.nii.gz",
+      "dx_px": -11.2,
+      "dy_px": -7.5,
+      "suspected_lv_rv_swap": false
+    },
+    {
+      "case_id": "CAMUS_patient0096_2CH_ES",
+      "patient_id": "patient0096",
+      "view": "2CH",
+      "phase": "ES",
+      "lv_dice": 0.863992713314466,
+      "myo_dice": 0.8562668477478034,
+      "la_dice": 0.95150376790604,
+      "n_pred_lv": 16620,
+      "n_ref_lv": 14121,
+      "prediction_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_results/Dataset001_CAMUS/nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__2d/fold_0/validation/CAMUS_patient0096_2CH_ES.nii.gz",
+      "reference_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_raw/Dataset001_CAMUS/labelsTr/CAMUS_patient0096_2CH_ES.nii.gz",
+      "dx_px": 7.9,
+      "dy_px": 2.0,
+      "suspected_lv_rv_swap": false
+    },
+    {
+      "case_id": "CAMUS_patient0402_2CH_ES",
+      "patient_id": "patient0402",
+      "view": "2CH",
+      "phase": "ES",
+      "lv_dice": 0.8685980016338842,
+      "myo_dice": 0.792265068415696,
+      "la_dice": 0.600940516459038,
+      "n_pred_lv": 21065,
+      "n_ref_lv": 26674,
+      "prediction_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_results/Dataset001_CAMUS/nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__2d/fold_0/validation/CAMUS_patient0402_2CH_ES.nii.gz",
+      "reference_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_raw/Dataset001_CAMUS/labelsTr/CAMUS_patient0402_2CH_ES.nii.gz",
+      "dx_px": 4.3,
+      "dy_px": -2.7,
+      "suspected_lv_rv_swap": false
+    },
+    {
+      "case_id": "CAMUS_patient0022_4CH_ES",
+      "patient_id": "patient0022",
+      "view": "4CH",
+      "phase": "ES",
+      "lv_dice": 0.8708635811940367,
+      "myo_dice": 0.8208083689966714,
+      "la_dice": 0.9231561186261332,
+      "n_pred_lv": 19203,
+      "n_ref_lv": 24464,
+      "prediction_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_results/Dataset001_CAMUS/nnUNetTrainer_250epochs__nnUNetResEncUNetMPlans__2d/fold_0/validation/CAMUS_patient0022_4CH_ES.nii.gz",
+      "reference_file": "/home/ayu/bootcamp/nnUNet_data/nnUNet_raw/Dataset001_CAMUS/labelsTr/CAMUS_patient0022_4CH_ES.nii.gz",
+      "dx_px": -10.8,
+      "dy_px": -3.9,
+      "suspected_lv_rv_swap": false
+    }
+  ]
+}

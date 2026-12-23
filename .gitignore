@@ -1,0 +1,42 @@
+# === Heavy Data & Raw Medical Images (DO NOT PUSH!) ===
+nnUNet_data/
+**/database_nifti/
+*.nii
+*.nii.gz
+*.mhd
+*.raw
+
+# === Model Weights & Huge Intermediate Caches (>100MB GitHub limit) ===
+*.pth
+*.pt
+*.safetensors
+*.ckpt
+*.onnx
+*.npz
+*.npy
+models_cache/
+cine25d_roi_fold0/*
+!cine25d_roi_fold0/train_log.csv
+stage2_roi_fold0/*
+!stage2_roi_fold0/train_log.csv
+
+# === Excluded Leaked Teammate Artifacts ===
+teammate2_handoff/
+share_packages/
+
+# === Keep teammate_handoff/infer_fullfov_mtl.py only ===
+teammate_handoff/*
+!teammate_handoff/infer_fullfov_mtl.py
+!teammate_handoff/README_팀장전달용.md
+!teammate_handoff/summary_fullfov_mtl.json
+
+# === Python / OS / IDE ===
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv*/
+.DS_Store
+Thumbs.db
+*.log
+.env
