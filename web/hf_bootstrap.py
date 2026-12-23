@@ -54,6 +54,12 @@ def ensure_models_from_hf(
 
     hf_repo = os.environ.get("HF_MODEL_REPO", "").strip()
     if not hf_repo:
+        try:
+            import streamlit as st
+            hf_repo = str(st.secrets.get("HF_MODEL_REPO", "")).strip()
+        except Exception:
+            hf_repo = ""
+    if not hf_repo:
         return resolved
 
     missing = []
@@ -68,6 +74,13 @@ def ensure_models_from_hf(
     from huggingface_hub import hf_hub_download
 
     token: Optional[str] = os.environ.get("HF_TOKEN") or None
+    if not token:
+        try:
+            import streamlit as st
+            t_val = str(st.secrets.get("HF_TOKEN", "")).strip()
+            token = t_val or None
+        except Exception:
+            token = None
     for remote_name, dst in missing:
         dst.parent.mkdir(parents=True, exist_ok=True)
         downloaded = Path(
